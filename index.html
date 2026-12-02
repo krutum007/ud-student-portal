@@ -1,53 +1,298 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<title>งานของฉัน | โรงเรียนอุดมดรุณี</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#e3ecff,transparent 65%),#f6f8fc;color:#182943;font:1rem/1.6 system-ui,sans-serif}
-main{width:min(100%,32rem);padding:clamp(24px,7vw,48px);border:1px solid #dce5f2;border-radius:24px;background:#fff;box-shadow:0 16px 48px #18294313}
-header{display:flex;align-items:center;gap:12px;color:#365070;font-weight:650}
-header img{width:48px;height:48px;object-fit:contain;border-radius:12px;background:#f0f5ff}
-h1{margin:24px 0 6px;line-height:1.2;font-size:clamp(2rem,7vw,3rem)}
-p{margin:0 0 24px;color:#4e607a}
-a{display:block;padding:12px 20px;border-radius:12px;background:#224dc6;color:#fff;font-weight:700;text-align:center;text-decoration:none}
-a:hover{background:#173fae}
-a:focus-visible{outline:3px solid #4470ea;outline-offset:4px}
-[hidden]{display:none}
-#notice{margin:0;color:#81501c}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>งานของฉัน | โรงเรียนอุดมดรุณี</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.55 system-ui, "Leelawadee UI", sans-serif;
+      --ink: #192c45;
+      --muted: #536780;
+      --line: #dbe5f2;
+      --blue: #245bd8;
+      color: var(--ink);
+      background: #f3f6fc;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+
+    header { background: #142747; color: white; }
+    .wrap { width: min(100%, 960px); margin: auto; padding: 18px 16px; }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .between { justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand img {
+      padding: 4px;
+      border-radius: 11px;
+      background: white;
+      object-fit: contain;
+    }
+
+    .brand small { display: block; color: #c9d9ef; }
+    h1, h2, p { margin: 0; overflow-wrap: anywhere; }
+    h1 { font-size: clamp(1.35rem, 4vw, 1.9rem); }
+    h2 { font-size: 1.08rem; }
+
+    .card {
+      margin-bottom: 12px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: white;
+    }
+
+    .login {
+      max-width: 420px;
+      margin: clamp(20px, 6vw, 56px) auto;
+      padding: clamp(18px, 5vw, 32px);
+      box-shadow: 0 12px 32px #14274712;
+    }
+
+    form, label { display: grid; gap: 6px; }
+    form { gap: 14px; margin-top: 16px; }
+    label { font-weight: 600; }
+
+    input, button {
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #cbd9ea;
+      border-radius: 10px;
+      background: white;
+      color: inherit;
+      font: inherit;
+    }
+
+    input { width: 100%; min-width: 0; }
+    button { cursor: pointer; font-weight: 650; }
+    button:disabled { opacity: .65; cursor: wait; }
+    .primary { background: var(--blue); color: white; border-color: var(--blue); }
+    .muted { color: var(--muted); }
+    .error { color: #a12626; }
+    #login-message:empty { display: none; }
+
+    nav { margin: 14px 0; }
+    nav button[aria-pressed="true"] {
+      color: #234eab;
+      background: #e8f0ff;
+      border-color: #adc4ed;
+    }
+
+    #job-count { margin: 0 0 10px; }
+    .job { display: grid; gap: 6px; }
+    .score {
+      justify-self: start;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: #e2f4e9;
+      color: #176344;
+      font-weight: 700;
+    }
+
+    .score.waiting { background: #fff1d6; color: #77521b; }
+    :focus-visible { outline: 2px solid #3c70e0; outline-offset: 2px; }
+  </style>
 </head>
 <body>
-<main>
-<header>
-<img src="https://www.ud.ac.th/_files_school/64100261/data/64100261_0_20211020-230112.png" alt="">
-<span>โรงเรียนอุดมดรุณี</span>
-</header>
-<h1>งานของฉัน</h1>
-<p>ตรวจสอบงานและคะแนนที่คุณครูเผยแพร่</p>
-<a id="portal" hidden>เข้าสู่ระบบนักเรียน</a>
-<p id="notice" role="status">ระบบนักเรียนยังไม่พร้อมเปิดใช้งาน</p>
-</main>
-<script>
-const studentPortalUrl = 'https://script.google.com/macros/s/AKfycbykCfOz9G3-otsTiorvUJInt2Ehw38ya2K4NZDNJHlM0Apa7Hq3zfQBdCQSHv89pSW71g/exec';
-if (studentPortalUrl) {
-  try {
-    const url = new URL(studentPortalUrl);
-    if (url.origin === 'https://script.google.com'
-        && /^\/(?:a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/.test(url.pathname)
-        && !url.search && !url.hash) {
-      const portal = document.getElementById('portal');
-      portal.href = url.href;
-      portal.hidden = false;
-      document.getElementById('notice').hidden = true;
+  <header>
+    <div class="wrap brand">
+      <img width="44" height="44" alt=""
+        src="https://www.ud.ac.th/_files_school/64100261/data/64100261_0_20211020-230112.png">
+      <div>
+        <strong>โรงเรียนอุดมดรุณี</strong>
+        <small>ระบบดูงานและคะแนนสอบ</small>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="login-view" class="card login" aria-labelledby="login-heading">
+      <h1 id="login-heading">เข้าสู่ระบบนักเรียน</h1>
+      <form id="login-form" method="post">
+        <label>
+          รหัสนักเรียน
+          <input id="student-id" inputmode="numeric" maxlength="40"
+            autocomplete="username" required>
+        </label>
+
+        <label>
+          เลขที่
+          <input id="student-number" inputmode="numeric" pattern="[0-9]{1,4}"
+            maxlength="4" placeholder="เช่น 12" autocomplete="off" required>
+        </label>
+
+        <button id="login-button" class="primary" type="submit">
+          เข้าสู่ระบบ
+        </button>
+        <p id="login-message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="student-view" hidden>
+      <div class="card row between">
+        <div>
+          <h1 id="student-name"></h1>
+          <p id="student-room" class="muted"></p>
+        </div>
+        <button type="button" id="logout">ออกจากระบบ</button>
+      </div>
+
+      <nav id="filters" class="row" aria-label="เลือกประเภทข้อมูล">
+        <button type="button" data-filter="pending" data-label="งานที่ยังไม่มีคะแนน">
+          งานที่ยังไม่มีคะแนน
+        </button>
+        <button type="button" data-filter="scored" data-label="งานที่มีคะแนนแล้ว">
+          งานที่มีคะแนนแล้ว
+        </button>
+        <button type="button" data-filter="tests" data-label="คะแนนสอบ">
+          คะแนนสอบ
+        </button>
+      </nav>
+
+      <p id="job-count" class="muted" role="status"></p>
+      <div id="jobs"></div>
+    </section>
+  </main>
+
+  <script>
+    'use strict';
+
+    const STUDENT_API =
+      'https://script.google.com/macros/s/AKfycbykCfOz9G3-otsTiorvUJInt2Ehw38ya2K4NZDNJHlM0Apa7Hq3zfQBdCQSHv89pSW71g/exec';
+
+    const $ = id => document.getElementById(id);
+    const filters = ['pending', 'scored', 'tests'];
+    let jobs = [];
+    let selected = 'pending';
+
+    function make(tag, text, className = '') {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
     }
-  } catch {
-    // Show the unavailable message when the deployment URL is invalid.
-  }
-}
-</script>
+
+    function matches(job, filter) {
+      if (filter === 'tests') return job.type === 'แบบทดสอบ';
+      if (job.type !== 'งาน') return false;
+      return filter === 'pending' ? job.score === null : job.score !== null;
+    }
+
+    function renderJobs() {
+      const visible = jobs.filter(job => matches(job, selected));
+
+      document.querySelectorAll('#filters [data-filter]').forEach(button => {
+        const filter = button.dataset.filter;
+        const count = jobs.filter(job => matches(job, filter)).length;
+        button.textContent = `${button.dataset.label} (${count})`;
+        button.setAttribute('aria-pressed', String(filter === selected));
+      });
+
+      $('job-count').textContent = visible.length
+        ? `${visible.length} รายการ`
+        : 'ยังไม่มีรายการในหมวดนี้';
+
+      const cards = document.createDocumentFragment();
+
+      visible.forEach(job => {
+        const card = make('article', '', 'card job');
+        const score = job.score === null
+          ? make('span', 'ยังไม่มีคะแนน', 'score waiting')
+          : make('span', `คะแนน ${job.score} / ${job.max}`, 'score');
+
+        card.append(make('h2', job.name), make('p', job.subject, 'muted'), score);
+        cards.append(card);
+      });
+
+      $('jobs').replaceChildren(cards);
+    }
+
+    $('filters').addEventListener('click', event => {
+      const button = event.target.closest('button[data-filter]');
+      if (!button) return;
+      selected = button.dataset.filter;
+      renderJobs();
+    });
+
+    $('login-form').addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const button = $('login-button');
+      const message = $('login-message');
+      if (button.disabled) return;
+
+      button.disabled = true;
+      message.classList.remove('error');
+      message.textContent = 'กำลังโหลดงานและคะแนน…';
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 30000);
+
+      try {
+        const response = await fetch(STUDENT_API, {
+          method: 'POST',
+          credentials: 'omit',
+          signal: controller.signal,
+          body: new URLSearchParams({
+            studentId: $('student-id').value.trim(),
+            studentNumber: $('student-number').value.trim()
+          })
+        });
+
+        if (!response.ok) throw new Error('Apps Script request failed');
+
+        const data = await response.json();
+        if (data.ok === false) {
+          message.classList.add('error');
+          message.textContent = data.message || 'เข้าสู่ระบบไม่สำเร็จ';
+          return;
+        }
+
+        const result = data.student;
+        if (data.ok !== true || !result || !Array.isArray(result.jobs)) {
+          throw new Error('Unexpected response');
+        }
+
+        jobs = result.jobs;
+        selected = filters.find(filter => jobs.some(job => matches(job, filter)))
+          || 'pending';
+
+        $('student-name').textContent = result.name;
+        $('student-room').textContent = `ห้อง ${result.room} · เลขที่ ${result.number}`;
+        $('login-form').reset();
+        message.textContent = '';
+        $('login-view').hidden = true;
+        $('student-view').hidden = false;
+        renderJobs();
+        $('logout').focus();
+      } catch (error) {
+        message.classList.add('error');
+        message.textContent = error.name === 'AbortError'
+          ? 'ระบบใช้เวลาตอบกลับนาน กรุณาลองอีกครั้ง'
+          : 'เชื่อมต่อระบบคะแนนไม่ได้ กรุณาลองอีกครั้งหรือติดต่อคุณครู';
+      } finally {
+        clearTimeout(timeout);
+        button.disabled = false;
+      }
+    });
+
+    $('logout').addEventListener('click', () => {
+      jobs = [];
+      $('jobs').replaceChildren();
+      $('job-count').textContent = '';
+      $('student-name').textContent = '';
+      $('student-room').textContent = '';
+      $('login-message').textContent = '';
+      $('login-form').reset();
+      $('student-view').hidden = true;
+      $('login-view').hidden = false;
+      $('student-id').focus();
+    });
+  </script>
 </body>
 </html>
