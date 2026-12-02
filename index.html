@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>งานของฉัน | โรงเรียนอุดมดรุณี</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#e3ecff,transparent 65%),#f6f8fc;color:#182943;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100%,32rem);padding:clamp(24px,7vw,48px);border:1px solid #dce5f2;border-radius:24px;background:#fff;box-shadow:0 16px 48px #18294313}
+header{display:flex;align-items:center;gap:12px;color:#365070;font-weight:650}
+header img{width:48px;height:48px;object-fit:contain;border-radius:12px;background:#f0f5ff}
+h1{margin:24px 0 6px;line-height:1.2;font-size:clamp(2rem,7vw,3rem)}
+p{margin:0 0 24px;color:#4e607a}
+a{display:block;padding:12px 20px;border-radius:12px;background:#224dc6;color:#fff;font-weight:700;text-align:center;text-decoration:none}
+a:hover{background:#173fae}
+a:focus-visible{outline:3px solid #4470ea;outline-offset:4px}
+[hidden]{display:none}
+#notice{margin:0;color:#81501c}
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="https://www.ud.ac.th/_files_school/64100261/data/64100261_0_20211020-230112.png" alt="">
+<span>โรงเรียนอุดมดรุณี</span>
+</header>
+<h1>งานของฉัน</h1>
+<p>ตรวจสอบงานและคะแนนที่คุณครูเผยแพร่</p>
+<a id="portal" hidden>เข้าสู่ระบบนักเรียน</a>
+<p id="notice" role="status">ระบบนักเรียนยังไม่พร้อมเปิดใช้งาน</p>
+</main>
+<script>
+const studentPortalUrl = 'https://script.google.com/macros/s/AKfycbykCfOz9G3-otsTiorvUJInt2Ehw38ya2K4NZDNJHlM0Apa7Hq3zfQBdCQSHv89pSW71g/exec';
+if (studentPortalUrl) {
+  try {
+    const url = new URL(studentPortalUrl);
+    if (url.origin === 'https://script.google.com'
+        && /^\/(?:a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/.test(url.pathname)
+        && !url.search && !url.hash) {
+      const portal = document.getElementById('portal');
+      portal.href = url.href;
+      portal.hidden = false;
+      document.getElementById('notice').hidden = true;
+    }
+  } catch {
+    // Show the unavailable message when the deployment URL is invalid.
+  }
+}
+</script>
+</body>
+</html>
